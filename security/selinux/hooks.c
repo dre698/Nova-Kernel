@@ -101,6 +101,10 @@
 
 struct selinux_state selinux_state;
 #ifdef CONFIG_KSU_SUSFS
+/* presence of this symbol name is how NadekoSU's build system (tools/susfs_compat.mk)
+ * detects manual-hook mode; keep it declared even though it's unused here, or
+ * ksu_selinux_hide_enabled/fake_status/etc. silently become static and fail to link. */
+extern bool ksu_selinux_hide_running __read_mostly;
 extern int ksu_handle_selinux_setprocattr(const char *name, void *value, size_t size);
 #endif // #ifdef CONFIG_KSU_SUSFS
 
