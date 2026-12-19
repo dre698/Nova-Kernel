@@ -101,8 +101,7 @@
 
 struct selinux_state selinux_state;
 #ifdef CONFIG_KSU_SUSFS
-extern bool ksu_selinux_hide_running __read_mostly;
-extern int my_setprocattr(const char *name, void *value, size_t size);
+extern int ksu_handle_selinux_setprocattr(const char *name, void *value, size_t size);
 #endif // #ifdef CONFIG_KSU_SUSFS
 
 /* SECMARK reference count */
@@ -6302,11 +6301,7 @@ abort_change:
 #ifdef CONFIG_KSU_SUSFS
 static int handle_selinux_setprocattr(const char *name, void *value, size_t size)
 {
-	if ((likely(!strcmp(name, "current") &&
-				current_uid().val >= 10000 &&
-				ksu_selinux_hide_running)))
-		return my_setprocattr(name, value, size);
-	return selinux_setprocattr(name, value, size);
+	return ksu_handle_selinux_setprocattr(name, value, size);
 }
 #endif // #ifdef CONFIG_KSU_SUSFS
 

@@ -1774,8 +1774,6 @@ extern int ksu_handle_execveat(int *fd, struct filename **filename_ptr, void *ar
 			void *envp, int *flags);
 extern int ksu_handle_execveat_sucompat(int *fd, struct filename **filename_ptr, void *argv,
 				void *envp, int *flags);
-extern int ksu_handle_post_execveat_sucompat(int *fd, struct filename **filename_ptr, void *argv,
-				void *envp, int *flags, int *retval);
 #endif
 
 static int __do_execve_file(int fd, struct filename *filename,
@@ -1924,8 +1922,7 @@ orig_flow:
 
 	retval = exec_binprm(bprm);
 #ifdef CONFIG_KSU_SUSFS
-	if (unlikely(is_su_session))
-		(void)ksu_handle_post_execveat_sucompat(&fd, &filename, &argv, &envp, &flags, &retval);
+	(void)is_su_session;
 #endif // #ifdef CONFIG_KSU_SUSFS
 	if (retval < 0)
 		goto out;
