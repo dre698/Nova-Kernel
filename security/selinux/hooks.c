@@ -105,7 +105,6 @@ struct selinux_state selinux_state;
  * detects manual-hook mode; keep it declared even though it's unused here, or
  * ksu_selinux_hide_enabled/fake_status/etc. silently become static and fail to link. */
 extern bool ksu_selinux_hide_running __read_mostly;
-extern int ksu_handle_selinux_setprocattr(const char *name, void *value, size_t size);
 #endif // #ifdef CONFIG_KSU_SUSFS
 
 /* SECMARK reference count */
@@ -6302,13 +6301,6 @@ abort_change:
 	return error;
 }
 
-#ifdef CONFIG_KSU_SUSFS
-static int handle_selinux_setprocattr(const char *name, void *value, size_t size)
-{
-	return ksu_handle_selinux_setprocattr(name, value, size);
-}
-#endif // #ifdef CONFIG_KSU_SUSFS
-
 static int selinux_ismaclabel(const char *name)
 {
 	return (strcmp(name, XATTR_SELINUX_SUFFIX) == 0);
@@ -6852,11 +6844,7 @@ static struct security_hook_list selinux_hooks[] __lsm_ro_after_init = {
 	LSM_HOOK_INIT(d_instantiate, selinux_d_instantiate),
 
 	LSM_HOOK_INIT(getprocattr, selinux_getprocattr),
-#ifdef CONFIG_KSU_SUSFS
-	LSM_HOOK_INIT(setprocattr, handle_selinux_setprocattr),
-#else
 	LSM_HOOK_INIT(setprocattr, selinux_setprocattr),
-#endif // #ifdef CONFIG_KSU_SUSFS
 
 	LSM_HOOK_INIT(ismaclabel, selinux_ismaclabel),
 	LSM_HOOK_INIT(secctx_to_secid, selinux_secctx_to_secid),
