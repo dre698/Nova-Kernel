@@ -1,13 +1,9 @@
-<p align="center">
-  <img src="assets/banner.jpg" alt="Flow 2.5 Helios — MIATOLL KERNEL" width="100%">
-</p>
-
-# Flow 2.5 Helios — Custom Linux Kernel for Xiaomi `miatoll` (SM7125)
+# Nova Kernel — Custom Linux Kernel for Xiaomi `miatoll` (SM7125)
 
 Precision-tuned **`Image.gz`-only Zero-DTB** Linux `4.14.357` kernel (`5.15.207` UTS) for Xiaomi Snapdragon 720G (`miatoll`: `curtana`, `curtana_in_rf`, `joyeuse`, `excalibur`, `gram`), engineered for **anti-aging multitasking, instant UI/GPU responsiveness, universal haptics, thermal stability, kernel security hardening, and daily battery efficiency**.
 
-[![Releases](https://img.shields.io/github/v/release/bagaasadit/Flow-Kernel?label=Latest%20Release&style=flat-square)](https://github.com/bagaasadit/Flow-Kernel/releases)
-[![Build Status](https://img.shields.io/github/actions/workflow/status/bagaasadit/Flow-Kernel/build-kernel.yml?branch=main&label=CI%20Build&style=flat-square)](https://github.com/bagaasadit/Flow-Kernel/actions/workflows/build-kernel.yml)
+[![Releases](https://img.shields.io/github/v/release/dre698/Nova-Kernel?label=Latest%20Release&style=flat-square)](https://github.com/dre698/Nova-Kernel/releases)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/dre698/Nova-Kernel/build-kernel.yml?branch=main&label=CI%20Build&style=flat-square)](https://github.com/dre698/Nova-Kernel/actions/workflows/build-kernel.yml)
 
 ---
 
@@ -18,15 +14,16 @@ Precision-tuned **`Image.gz`-only Zero-DTB** Linux `4.14.357` kernel (`5.15.207`
 | **Platform** | Qualcomm SM7125 (`atoll` / Snapdragon 720G) |
 | **Devices** | `curtana`, `curtana_in_rf`, `joyeuse`, `excalibur`, `gram` (`miatoll`) |
 | **Android Versions** | Android 11 – Android 17 (AOSP Linux 4.14 OSS Vendor; not for MIUI/HyperOS) |
-| **Kernel Base** | Linux `4.14.357` (`5.15.207-Flow-2.5-Helios` UTS · Zero-DTB `Image.gz`-only) |
-| **Root & Flavors** | **`BakaSU`** (`v4.2.0-rc3` + `SUSFS` + `NoMount`) or **`Vanilla`** (Non-KSU / Magisk OK) |
-
-* **BakaSU Manager APK:** [`BakaSU_v4.2.0-rc3_35252-arm64-v8a-release.apk`](https://github.com/bagaasadit/Flow-Kernel/releases/download/v2.5/BakaSU_v4.2.0-rc3_35252-arm64-v8a-release.apk)
-* **Companion Module (Optional):** [Flow Engine (`v2.5.9`)](https://github.com/bagaasadit/Flow-Engine) — [`Flow-Engine-v2.5.9.zip`](https://github.com/bagaasadit/Flow-Engine/releases/download/v2.5.9/Flow-Engine-v2.5.9.zip)
+| **Kernel Base** | Linux `4.14.357` (`5.15.207-Nova` UTS · Zero-DTB `Image.gz`-only) |
+| **Root & Flavors** | **`NadekoSU`** (`SUSFS` + `NoMount`) or **`Vanilla`** (Non-KSU / Magisk OK) |
 
 ---
 
-## Architecture & Engineering Highlights (`Flow 2.5 Helios`)
+* **NadekoSU Manager APK:** attached to each [release](https://github.com/dre698/Nova-Kernel/releases).
+
+---
+
+## Architecture & Engineering Highlights
 
 1. **Zero-DTB Universal Architecture (`Image.gz`-only)**
    * Preserves every ROM's stock `dtb` and `dtbo` untouched across AOSP 11–17 builds via pure-C runtime overrides — auto-detecting `freq-energy-model`, `extcon`/`dwc3` probe-defer safety, and an idle-silent **`+1.5°C` `quiet-therm-step` skin & charging thermal fallback** (compatible with both `33W PPS` and `18W QC` chargers).
@@ -57,48 +54,19 @@ Precision-tuned **`Image.gz`-only Zero-DTB** Linux `4.14.357` kernel (`5.15.207`
 
 ---
 
-## Official Companion Module — Flow Engine
-
-**[Flow Engine](https://github.com/bagaasadit/Flow-Engine)** (`Magisk` / `KernelSU` / `BakaSU` / `APatch`) is officially synced with **Flow 2.5 Helios**: when installed on Flow Kernel, it automatically leaves the kernel's validated scheduler, zRAM, MGLRU, GPU, and thermal defaults untouched (`flow_default` profile) while adding:
-
-* **Zero-Root Companion App & 6 Quick Settings Tiles** (loopback IPC only; zero storage permissions; Root Manager WebUI also supported).
-* **Power & 1 Hz Live Telemetry:** Automatic Charging / Discharging chart switch on USB plug/unplug, Adaptive Hardware Bypass Charging, Charge Limit, Thermal Cooldown, Battery Saver, and Scheduled Auto-Sleep.
-* **Storage Explorer & Smart Cleaner:** Multi-volume browsing (Internal + SD Card), Recycle Bin toggle, proportional size analyzer, per-app storage management, and 5-engine Smart Cleaner.
-* **System Guard (`OFF` by default):** Dual-Mode System Adblock (Private DNS default + zero-mount Local Hosts via SUSFS), Per-App Firewall (`iptables`, zero VPN slot), and App Control (boot auto-start blocker, `AppOps`, safe Debloater).
-* **Device Tuning & OTA Updates:** Optional KCAL color presets, runtime FabricatedOverlay Scroll/Touch tuning, Game Booster, Hibernator, and built-in root-manager OTA updates.
-
-Download: [`Flow-Engine-v2.5.9.zip`](https://github.com/bagaasadit/Flow-Engine/releases/download/v2.5.9/Flow-Engine-v2.5.9.zip)
-
----
-
-## Forensic Data-Driven Engineering & Testing
-
-**Flow 2.5 Helios** is built strictly from **forensic telemetry data** — never from guesswork, subjective impressions, or placebo tweaks. Every subsystem change is isolated and validated through controlled same-boot A/B and balanced ABBA testing paired with continuous hardware-level profiling (`FlowMonitor` / `FlowBench`):
-
-* **UI, Scheduler & Frequency Forensics:** Per-app frame-pacing and jank latency (`>34 ms` / `>50 ms`), `SurfaceFlinger` / `SystemUI` / Launcher smoothness, and per-cluster `cpufreq` residency.
-* **Memory, Storage & Multitasking Forensics:** `/proc/vmstat` reclaim/compaction counters, `zRAM` pressure, `lmkd` kill reasons, hot-resume app retention, and UFS `PSI_IO` latency.
-* **Thermal, Power & Deep Sleep Forensics:** Fanless sustained CPU throttling traces, `quiet-therm-step` trip/cooling-device state logs, battery/PCB thermals, `s2idle` Deep Sleep residency, wakeup/IRQ storm audits, and multi-cycle full drain + `dmesg` error checks.
-
-Any tweak that fails to show a measurable benefit in raw forensic data — or introduces thermal, reclaim, or stability regressions — is rejected or reverted.
-
----
-
 ## Installation & Module Compatibility
 
 1. Reboot to Recovery (OrangeFox / TWRP).
-2. *(Recommended)* Create manual backups of `boot` and `dtbo` — AnyKernel3 also creates an automatic pre-Flow backup of `boot` to `/sdcard/backup_boot_pre_flow.img` when `/data` is mounted (replacing 0-byte preexisting files and skipping overwrites on Flow-to-Flow upgrades).
-3. Flash `Flow-2.5-Helios-miatoll-BakaSU.zip` (or `-Vanilla.zip` for Magisk / unrooted ROMs; Zero-DTB **`Image.gz`-only**, preserving ROM `dtb` & `dtbo` untouched) and reboot.
-   * *Upgrading from pre-Zero-DTB `Flow 2.0` / `2.1`?* Restore your ROM's stock `boot.img` first so your boot image holds the ROM's original DTB, then flash `Flow 2.5 Helios`.
-
-> **Module Compatibility Notice:**
-> **[Flow Engine](https://github.com/bagaasadit/Flow-Engine) is the only officially synced companion module** for Flow Kernel. **Do NOT stack third-party kernel or system tuning modules** (scheduler, CPU/GPU, memory, or sleep tweak scripts and all-in-one tweak packs) on top of Flow Kernel. Overriding validated scheduler, memory, or thermal parameters frequently causes lockscreen freezes, excessive heat, or battery drain.
+2. *(Recommended)* Create manual backups of `boot` and `dtbo` — AnyKernel3 also creates an automatic pre-Nova backup of `boot` to `/sdcard/backup_boot_pre_nova.img` when `/data` is mounted (replacing 0-byte preexisting files and skipping overwrites on Nova-to-Nova upgrades).
+3. Flash `Nova-miatoll-NadekoSU.zip` (or `-Vanilla.zip` for Magisk / unrooted ROMs; Zero-DTB **`Image.gz`-only**, preserving ROM `dtb` & `dtbo` untouched) and reboot.
+   * *Coming from `Flow 2.0` / `2.1`?* Restore your ROM's stock `boot.img` first, then flash Nova.
 
 ---
 
 ## Disclaimer (DWYOR — Do With Your Own Risk)
 
 > **DWYOR — Do With Your Own Risk.**  
-> Custom kernels modify low-level hardware scheduling, thermal, power, and memory behavior. Although **Flow 2.5 Helios** is validated through extensive forensic telemetry and controlled benchmarking on `Redmi Note 9 Pro (joyeuse, 6 GB / 64 GB)` running `Project Infinity-X 4.3 OFFICIAL (Android 17)`, device silicon variance and ROM differences always exist. Always verify compatibility with your ROM/setup and keep verified Recovery backups of your `boot`, `dtbo`, and important data before flashing. The maintainer assumes no liability for bootloops, data loss, hardware damage, or Play Integrity / banking changes.
+> Custom kernels modify low-level hardware scheduling, thermal, power, and memory behavior. Device silicon variance and ROM differences always exist. Always verify compatibility with your ROM/setup and keep verified Recovery backups of your `boot`, `dtbo`, and important data before flashing. The maintainer assumes no liability for bootloops, data loss, hardware damage, or Play Integrity / banking changes.
 
 ---
 
@@ -106,7 +74,8 @@ Any tweak that fails to show a measurable benefit in raw forensic data — or in
 
 * **Upstream Kernel Lineage:** **Sixfaced** ([`NothingNormal`](https://github.com/NothingNormal) / `rkmandilwar-rgb`) & **BlackHole** (`kim_chi_96` / `arshad-jamil33`) — full git commit history preserved
 * **Kernel & Platform Base:** Linux Kernel contributors & Qualcomm CAF / LineageOS `msm-4.14` (`atoll` / `miatoll`)
-* **Root & Hiding:** [Baka-SU / BakaSU](https://github.com/Baka-SU/BakaSU) & SUSFS contributors
+* **Base:** [Flow Kernel](https://github.com/bagaasadit/Flow-Kernel) by bagaasadit
+* **Root & Hiding:** [NadekoSU](https://github.com/dre698/NadekoSU) & SUSFS contributors
 * **Toolchain, Packaging & Subsystems:** Neutron Toolchains, `osm0sis` (`AnyKernel3`), Masahito Suzuki (`firelzrd` — BORE Scheduler), and upstream MGLRU / BBRv3 / `BLK_WBT` authors
 * **AI Engineering Partner:** **Google Gemini** (Antigravity) — telemetry analysis, A/B validation, kernel/subsystem debugging, and documentation
 * **License:** GNU General Public License v2.0 (**GPLv2**) — see [COPYING](COPYING).
